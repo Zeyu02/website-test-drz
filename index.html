@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRZ Cycle Shop - Bicycle Parts & Services</title>
+    
+    <!-- Favicon for all devices -->
+    <link rel="icon" type="image/jpeg" href="img/Drz.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="img/Drz.jpg">
+    
+    <!-- Apple Touch Icon (iPhone/iPad) -->
+    <link rel="apple-touch-icon" href="img/Drz.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/Drz.jpg">
+    
+    <!-- Android Chrome -->
+    <link rel="icon" sizes="192x192" href="img/Drz.jpg">
+    
+    <!-- Meta tags for mobile -->
+    <meta name="theme-color" content="#1FA8C0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#1FA8C0">
+    <meta name="apple-mobile-web-app-title" content="DRZ Cycle">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="config.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/Drz.jpg" alt="DRZ Cycle Shop Logo">
+                <span>DRZ Cycle Shop</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#category">Category <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" data-category="all">All Bikes</a></li>
+                            <li><a href="#" data-category="mountain">Mountain Bike</a></li>
+                            <li><a href="#" data-category="bmx">BMX</a></li>
+                            <li><a href="#" data-category="road">Road Bike</a></li>
+                            <li><a href="#" data-category="hybrid">Hybrid Bike</a></li>
+                            <li><a href="#" data-category="kids">Kids Bike</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search bikes...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <button id="cartBtn" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to DRZ Cycle Shop</h1>
+            <p>Your Ultimate Destination for Quality Bicycle Parts & Services</p>
+            <button class="cta-btn">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Top Trending Section -->
+    <section id="trending" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-fire"></i> Top Trending
+            </h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" onclick="moveCarousel('trending', -1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-wrapper" id="trendingCarousel">
+                    <div class="carousel-track" id="trendingTrack">
+                        <!-- Products will be dynamically loaded -->
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="moveCarousel('trending', 1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Sales Section -->
+    <section id="sales" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i> Top Sales
+            </h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" onclick="moveCarousel('sales', -1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-wrapper" id="salesCarousel">
+                    <div class="carousel-track" id="salesTrack">
+                        <!-- Products will be dynamically loaded -->
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="moveCarousel('sales', 1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Section -->
+    <section id="category" class="section">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">All Bikes</button>
+                <button class="filter-btn" data-category="mountain">Mountain Bike</button>
+                <button class="filter-btn" data-category="bmx">BMX</button>
+                <button class="filter-btn" data-category="road">Road Bike</button>
+                <button class="filter-btn" data-category="hybrid">Hybrid Bike</button>
+                <button class="filter-btn" data-category="kids">Kids Bike</button>
+            </div>
+            <div class="products-grid" id="categoryProducts">
+                <!-- Products will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Welcome to DRZ Cycle Shop, your trusted partner for quality bicycle parts and professional services. We're passionate about cycling and committed to providing the best products and services to our customers.</p>
+                    
+                    <div class="contact-info">
+                        <h3><i class="fas fa-map-marker-alt"></i> Visit Our Shop</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-store"></i>
+                            <span>Kidapawan - Singao Rd, Kidapawan, Cotabato</span>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d498.7281953824866!2d125.07963268239062!3d6.998940099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f8f9abad95c2f7%3A0xf3b3a3eb92ac8ba6!2sDrz%20Cycle%20Parts%20%26%20Services!5e0!3m2!1sen!2sph!4v1734860000000!5m2!1sen!2sph" 
+                            width="100%" 
+                            height="400" 
+                            style="border:0; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="map-overlay">
+                            <a href="https://www.google.com/maps/place/Drz+Cycle+Parts+%26+Services/@6.9989401,125.0796327,20.98z/data=!4m14!1m7!3m6!1s0x32f8f9abad95c2f7:0xf3b3a3eb92ac8ba6!2sDrz+Cycle+Parts+%26+Services!8m2!3d6.998863!4d125.0798929!16s%2Fg%2F11n__cdtf6!3m5!1s0x32f8f9abad95c2f7:0xf3b3a3eb92ac8ba6!8m2!3d6.998863!4d125.0798929!16s%2Fg%2F11n__cdtf6" 
+                               target="_blank" 
+                               class="btn-primary map-btn">
+                                <i class="fas fa-directions"></i> Get Directions
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h3><i class="fas fa-phone-alt"></i> Get in Touch</h3>
+                        <div class="contact-item">
+                            <i class="fab fa-facebook"></i>
+                            <a href="https://www.facebook.com/drzcycleshop" target="_blank">facebook.com/drzcycleshop</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:kholotrenz@gmail.com">kholotrenz@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+639458941747">+63 945 894 1747</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DRZ Cycle Shop</h3>
+                    <p>Bicycle Parts & Services</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#category">Category</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: kholotrenz@gmail.com</p>
+                    <p>Phone: +63 945 894 1747</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DRZ Cycle Shop. All rights reserved.</p>
+                <!-- Hidden admin access - only visible to those who know -->
+                <p style="opacity: 0.1; font-size: 0.7rem; margin-top: 0.5rem;">
+                    <a href="admin-login.html" style="color: inherit; text-decoration: none;">•</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Shopping Cart</h2>
+                <span class="close" id="closeCart">&times;</span>
+            </div>
+            <div id="cartBody" class="cart-body">
+                <!-- Cart items will be populated here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <h3>Total: <span id="cartTotal">₱0</span></h3>
+                </div>
+                <div class="cart-actions">
+                    <button onclick="clearCart()" class="btn-secondary">Clear Cart</button>
+                    <button onclick="checkout()" class="btn-primary">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

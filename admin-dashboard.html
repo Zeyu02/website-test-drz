@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - DRZ Cycle Shop</title>
+    
+    <!-- Favicon for all devices -->
+    <link rel="icon" type="image/jpeg" href="img/Drz.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="img/Drz.jpg">
+    <link rel="apple-touch-icon" href="img/Drz.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/Drz.jpg">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <script src="config.js"></script>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="img/Drz.jpg" alt="DRZ Logo">
+                <div>
+                    <h2>DRZ Cycle Shop</h2>
+                    <span>Admin Dashboard</span>
+                </div>
+            </div>
+            <div class="admin-info">
+                <span id="adminName"></span>
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <a href="#" class="nav-item active" data-section="inventory">
+                    <i class="fas fa-boxes"></i> Inventory
+                </a>
+                <a href="#" class="nav-item" data-section="add-bike">
+                    <i class="fas fa-plus-circle"></i> Add New Bike
+                </a>
+                <a href="#" class="nav-item" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-globe"></i> View Website
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Inventory Section -->
+            <section id="inventory-section" class="content-section active">
+                <div class="section-header">
+                    <h1><i class="fas fa-boxes"></i> Bike Inventory</h1>
+                    <div class="header-actions">
+                        <input type="text" id="searchInventory" placeholder="Search bikes...">
+                        <select id="filterCategory">
+                            <option value="all">All Categories</option>
+                            <option value="mountain">Mountain Bike</option>
+                            <option value="bmx">BMX</option>
+                            <option value="road">Road Bike</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="kids">Kids</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-bicycle"></i>
+                        <div>
+                            <h3 id="totalBikes">0</h3>
+                            <p>Total Bikes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3 id="inStockBikes">0</h3>
+                            <p>In Stock</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <h3 id="outStockBikes">0</h3>
+                            <p>Out of Stock</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <div>
+                            <h3 id="trendingBikes">0</h3>
+                            <p>Trending</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Badges</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Bike Section -->
+            <section id="add-bike-section" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-plus-circle"></i> Add New Bike</h1>
+                </div>
+
+                <div class="form-container">
+                    <form id="addBikeForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Bike Name *</label>
+                                <input type="text" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select name="category" required>
+                                    <option value="mountain">Mountain Bike</option>
+                                    <option value="bmx">BMX</option>
+                                    <option value="road">Road Bike</option>
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="kids">Kids</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price (₱) *</label>
+                                <input type="number" name="price" required min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Image *</label>
+                                <div class="image-upload-container">
+                                    <div id="imageDropZone" class="image-drop-zone">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Drag & Drop image here or click to browse</p>
+                                        <p class="file-info">Supports: JPG, PNG, WebP</p>
+                                    </div>
+                                    <input type="file" id="imageFileInput" name="imageFile" accept="image/*" style="display: none;">
+                                    <input type="hidden" name="image" id="imageDataUrl">
+                                    <div id="imagePreview" style="display: none;">
+                                        <img src="" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 8px;">
+                                        <button type="button" class="btn-delete" onclick="removeImage()">
+                                            <i class="fas fa-trash"></i> Remove Image
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description *</label>
+                            <textarea name="description" required rows="4"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="trending">
+                                    <span>Mark as Trending</span>
+                                </label>
+                                <small style="color: #666; display: block; margin-top: 0.3rem;">
+                                    <i class="fas fa-fire"></i> Shows in Top Trending carousel
+                                </small>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="topSale">
+                                    <span>Mark as Top Sale</span>
+                                </label>
+                                <small style="color: #666; display: block; margin-top: 0.3rem;">
+                                    <i class="fas fa-star"></i> Shows in Top Sales carousel
+                                </small>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="inStock" checked>
+                                    <span>In Stock</span>
+                                </label>
+                                <small style="color: #666; display: block; margin-top: 0.3rem;">
+                                    <i class="fas fa-check-circle"></i> Available for purchase
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Add Bike
+                            </button>
+                            <button type="reset" class="btn-secondary">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-shopping-cart"></i> Customer Orders</h1>
+                    <p style="color: #777; margin-top: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> Orders refresh automatically every 30 seconds
+                    </p>
+                </div>
+
+                <div class="orders-container" id="ordersContainer">
+                    <p class="no-data">No orders yet</p>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-cog"></i> Settings</h1>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-key"></i> Change Password</h3>
+                        <form id="changePasswordForm">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="newPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Update Password</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-database"></i> Data Management</h3>
+                        <p>Backup and restore your inventory data</p>
+                        <div class="button-group">
+                            <button onclick="exportData()" class="btn-primary">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                            <button onclick="document.getElementById('importFile').click()" class="btn-secondary">
+                                <i class="fas fa-upload"></i> Import Data
+                            </button>
+                            <input type="file" id="importFile" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Bike</h2>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <form id="editBikeForm">
+                <input type="hidden" id="editBikeId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bike Name</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="editCategory" required>
+                            <option value="mountain">Mountain Bike</option>
+                            <option value="bmx">BMX</option>
+                            <option value="road">Road Bike</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="kids">Kids</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (₱)</label>
+                        <input type="number" id="editPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Status</label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="editInStock">
+                            <span>In Stock</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Bike Image</label>
+                    <div class="image-upload-options">
+                        <button type="button" class="tab-btn active" onclick="switchEditImageTab('url', event)">
+                            <i class="fas fa-link"></i> Image URL
+                        </button>
+                        <button type="button" class="tab-btn" onclick="switchEditImageTab('upload', event)">
+                            <i class="fas fa-upload"></i> Upload Image
+                        </button>
+                    </div>
+                    <div id="editImageUrlTab" class="image-tab active">
+                        <input type="url" id="editImage" placeholder="Enter image URL">
+                    </div>
+                    <div id="editImageUploadTab" class="image-tab">
+                        <div class="edit-image-upload-zone" id="editImageDropZone">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & Drop image here or click to browse</p>
+                            <p class="file-size-hint">Max file size: 5MB</p>
+                            <input type="file" id="editImageFileInput" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="editImagePreview" class="edit-image-preview"></div>
+                        <input type="hidden" id="editImageDataUrl">
+                    </div>
+                    <div id="currentEditImage" class="current-image-preview">
+                        <img id="currentEditImageDisplay" src="" alt="Current image">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="editDescription" required rows="4"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="editTrending">
+                            <span>Trending</span>
+                        </label>
+                        <small style="color: #666; display: block; margin-top: 0.3rem;">
+                            <i class="fas fa-fire"></i> Shows in Top Trending carousel
+                        </small>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="editTopSale">
+                            <span>Top Sale</span>
+                        </label>
+                        <small style="color: #666; display: block; margin-top: 0.3rem;">
+                            <i class="fas fa-star"></i> Shows in Top Sales carousel
+                        </small>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="editInStock">
+                            <span>In Stock</span>
+                        </label>
+                        <small style="color: #666; display: block; margin-top: 0.3rem;">
+                            <i class="fas fa-check-circle"></i> Available for purchase
+                        </small>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <button type="button" onclick="closeEditModal()" class="btn-secondary">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
